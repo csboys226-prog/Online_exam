@@ -1,0 +1,47 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Online Examination";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white text-center">
+            <h2>ASP.NET Online Quiz</h2>
+        </div>
+        <div class="card-body">
+            
+            @if (Model.Score >= 0)
+            {
+                <div class="alert alert-success text-center">
+                    <h3>Your Score: @Model.Score / 3</h3>
+                    <a href="/" class="btn btn-outline-primary">Retake Exam</a>
+                </div>
+            }
+            else
+            {
+                <form method="post">
+                    @for (int i = 0; i < Model.ExamQuestions.Count; i++)
+                    {
+                        <div class="mb-4 p-3 border-start border-primary border-4 bg-light">
+                            <h5>@(i + 1). @Model.ExamQuestions[i].Text</h5>
+                            
+                            @foreach (var option in Model.ExamQuestions[i].Options)
+                            {
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" 
+                                           name="ExamQuestions[@i].UserSelectedOption" 
+                                           value="@option" id="q@(i)_@option" required>
+                                    <label class="form-check-label" for="q@(i)_@option">@option</label>
+                                </div>
+                            }
+                        </div>
+                    }
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success btn-lg">Submit Exam</button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</div>
